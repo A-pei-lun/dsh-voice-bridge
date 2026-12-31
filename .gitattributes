@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.dll binary
+*.js text eol=lf
+*.mjs text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+native-source/SHA256SUMS text eol=lf

@@ -1,0 +1,35 @@
+# Local settings, credentials and development state
+.env
+.env.*
+*.local
+*.pem
+*.key
+*.pfx
+.npmrc
+node_modules/
+__pycache__/
+*.pyc
+*.log
+*.tmp
+qv-replay-*.js
+build-local/
+.vscode/
+.idea/
+Thumbs.db
+
+# User data and downloaded weights do not belong in plugin snapshots
+attachments/
+recordings/
+sessions/
+*.wav
+*.pcm
+*.mp3
+*.m4a
+*.flac
+*.webm
+*.ogg
+*.gguf
+*.safetensors
+*.onnx
+*.tar.gz
+*.zip

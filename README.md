@@ -1,0 +1,42 @@
+# DSH VoiceBridge · 声桥
+
+**v0.3 · Windows x64 · DeepSeek Harness Web 社区插件**
+
+在同一个麦克风菜单里，选择把语音转成草稿文字，或让当前对话模型直接听录音。
+
+| 模式 | 处理方式 | 停止后 |
+| --- | --- | --- |
+| 极速 | 独显本地转写，实时预览 | 插入文字 |
+| 游戏 | 核显本地转写，为游戏保留独显 | 插入文字 |
+| 原声直传 | 跳过转写，保留停顿、语气和环境声 | 添加 WAV 附件 |
+
+## 使用与隐私
+
+从对话输入框麦克风旁的菜单手动选一种语音输入方式。点麦克风或声波图标开始，点停止放入草稿，不自动发送。录音中按 Esc 取消。单次最多两分钟。首次默认极速，浏览器记住选择。
+
+- **极速**（RTX 4070）和**游戏**（Intel 核显）：用同一份 Qwen3-ASR 1.7B 在本机转写。边说边预览，长句按停顿分段，停止后插入文字。只写文字，不把录音放入会话。输入框变动时会先让你确认。可提前加载或卸载，切换会先释放旧进程，空闲五分钟后自动释放。
+- **原声直传**：不运行千问，不转写。停止后 WAV 在本机 DSH 中按附件存储，显示「含原声」。可再输入文字或移除附件；改选极速或游戏不会自动移除它。点击发送才以原生音频内容交给当时所选模型及其中转，可能计费。录音不会自动改发到其他通道，也不会在失败时转写。
+
+直传需要通道和模型均接受音频；能选择该项只表示本机能构造请求，不是上游能力保证。实测 SIWC 订阅共享通道拒绝 `input_audio`。同一轮的工具调用或重试可能再次携带原声，新一轮不会重新附带已处理的录音。草稿仅在原会话、插件本次运行期间有效，最长 24 小时；重载或停用插件前请移除未发录音。移除草稿不保证已存储的本地附件被物理删除。
+
+音频格式按接口选择，不按站点区分。[Responses](https://developers.openai.com/api/docs/guides/audio-understanding) 使用 `audio_url` 内嵌 WAV，不生成公网链接；[Chat Completions](https://developers.openai.com/api/docs/guides/audio-chat-completions) 使用 `input_audio.data`。本次核对时，官方 Responses 音频理解指南列出的支持模型为 GPT-6.3 Astra。更新插件后请重新录制，不要重试更新前的语音附件。
+
+仅面向本机 Windows 的 DSH Web。停用本插件会恢复原语音按钮，不改动官方语音设置。
+
+## 安装 v0.3
+
+1. [下载 v0.3 源码包](https://github.com/A-pei-lun/dsh-voice-bridge/archive/refs/tags/v0.3.zip) 并解压到固定目录。原机验证环境为 Windows x64、DSH `0.4.0-alpha.1`。若已有早期本地版本，请勿同时启用两个版本。
+2. 只使用原声直传时，可保留两个空路径，安装后手动选择「原声直传」。使用本地模式时，请先在 `cordis.patch.yml` 填入 `python`（已安装 NumPy 的 Python 解释器）和 `model`（`Qwen3-ASR-1.7B-Q8_0.gguf`）的绝对路径，保留单引号。不要提交个人路径。仓库包含对应的 Windows DLL，不包含权重或录音。
+3. 使用 DSH 的本地插件安装功能选择插件根目录。打开会话确认输入栏中可选「极速」「游戏」「原声直传」。直传使用 DSH 当前会话的通道与模型，不需要把任何密钥写到本仓库。
+
+**硬件限制：** 本地转写依赖 Vulkan。v0.3 的 `worker.py` 按设备描述精确匹配 RTX 4070 Laptop GPU 和 Intel Raptor Lake-S 核显，并非自动适配所有显卡。使用其他设备需要调整 `DEVICES` 及对应的界面说明；匹配失败不会自动切换 GPU 或改走云端。此限制不影响原声直传。
+
+## 构建与验证
+
+已包含构建好的 `client.js`。修改 `src/` 后执行 `node build.mjs`，再运行 `node --test tests/*.test.js`。依赖 DSH 源码的集成用例在未找到对应源码时会跳过。原生重建见 [native-source](native-source/README.md)，更多验证信息见 [开发说明](DEVELOPMENT.md)。
+
+本项目不是 DeepSeek 官方产品。原生扩展基于 [transcribe.cpp](https://github.com/handy-computer/transcribe.cpp)，保留[上游许可证](native/LICENSE)、[第三方声明](native/THIRD-PARTY-LICENSES.md)和 [LLVM 许可](native/LICENSE.llvm.txt)。模型权重须自行获取并遵守对应许可。
+
+## English
+
+Fast (NVIDIA) and Game (Intel) use the same local 1.7B model. Direct audio skips transcription and stages a WAV on the local DSH host. Send shares the recording with the selected model and its relay; charges may apply. Both must support audio. SIWC subscription sharing rejects audio input. A change of mode does not remove staged audio. Stop adds to the draft, Escape cancels recording. No automatic fallback.

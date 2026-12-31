@@ -1,0 +1,8 @@
+- insert:
+    - id: dsh-voice-bridge
+      name: '@a-pei-lun/dsh-voice-bridge'
+      config:
+        # Local dictation only: set absolute Windows paths before installation.
+        model: ''
+        python: ''
+        idleSeconds: 300

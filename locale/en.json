@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSH VoiceBridge",
+    "description": "Use Fast or Game for local Qwen3-ASR 1.7B dictation. Direct audio skips transcription and adds a WAV to the draft. Send shares that recording with the selected model and its relay. Charges may apply."
+  }
+}
