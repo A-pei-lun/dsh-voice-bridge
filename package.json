@@ -1,8 +1,8 @@
 {
   "name": "@a-pei-lun/dsh-voice-bridge",
-  "description": "DSH VoiceBridge · 声桥 — local GPU dictation and direct audio input for DeepSeek Harness.",
+  "description": "DSH VoiceBridge · 声桥 — local GPU dictation, optional Qwen cloud ASR and direct audio input for DeepSeek Harness.",
   "repository": {"type":"git","url":"git+https://github.com/A-pei-lun/dsh-voice-bridge.git"},
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "engines": {"dsh": "^0.4.0-alpha.1"},
@@ -10,7 +10,7 @@
     ".": "./index.js", "./client": "./client.js", "./icon": "./icon.svg",
     "./locale/*.json": "./locale/*.json", "./package.json": "./package.json"
   },
-  "files": ["index.js", "client.js", "engine.js", "direct.js", "worker.py", "native", "cordis.patch.yml", "locale/*.json", "icon.svg", "README.md"],
+  "files": ["index.js", "client.js", "engine.js", "direct.js", "cloud.js", "cloud-asr.js", "worker.py", "native", "cordis.patch.yml", "locale/*.json", "icon.svg", "README.md"],
   "scripts": {"build": "node build.mjs", "test": "node --test tests/*.test.js"},
   "dsh": {
     "bundle": {"patch": "./cordis.patch.yml"},

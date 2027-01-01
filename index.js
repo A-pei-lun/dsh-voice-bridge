@@ -1,5 +1,6 @@
 import { Engine } from './engine.js';
 import { mountDirect } from './direct.js';
+import { mountCloud } from './cloud.js';
 
 export const inject=['connection','subprocess'];
 export const name='dsh-voice-bridge';
@@ -7,6 +8,7 @@ const reply=(body,status=200)=>Response.json(body,{status,headers:{'Cache-Contro
 
 export function apply(ctx,config) {
   ctx.inject(['llm','attachments'],mountDirect);
+  mountCloud(ctx,name,'/api/voiceBridge/cloud');
   const engine=new Engine(ctx.subprocess,config);
   ctx.effect(()=>()=>engine.dispose(), 'qwen: decoder');
   ctx.effect(()=>ctx.connection.fetch.register({

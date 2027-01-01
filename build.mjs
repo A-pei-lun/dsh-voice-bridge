@@ -1,6 +1,6 @@
 import {readFile,writeFile} from 'node:fs/promises';
 const read = file => readFile(new URL(file,import.meta.url),'utf8');
-const modules=await Promise.all(['src/capture.js','src/stream.js','src/voice-note.js','src/view.js'].map(read));
+const modules=await Promise.all(['src/capture.js','src/stream.js','src/voice-note.js','src/cloud.js','src/cloud-settings.js','src/view.js'].map(read));
 const id=JSON.parse(await read('package.json')).name;
 const code=`// Generated from src/ by node build.mjs.\nwindow.__ModuleLoader__.load({
   id: ${JSON.stringify(id)},

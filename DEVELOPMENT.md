@@ -1,4 +1,10 @@
-# DSH VoiceBridge · 声桥 v0.3 开发说明
+# DSH VoiceBridge · 声桥 v0.4 开发说明
+
+## 云端识别
+
+- 仅当前输入栏显式选用。浏览器的 `src/cloud.js` 复用本地采集器，以两帧（160 ms）为一组有序发送 PCM；保留静音、限长和单次在途请求，停止时冲刷尾帧。`src/cloud-settings.js` 只保存非敏感偏好，密钥由 Host 上的 `credentials` 管理。
+- `cloud.js` 注册仅 DSH owner 可访问的同源路由。地域与服务地址为固定映射，按插件、地域隔离凭据；配置、检查和选用不建立云连接。`cloud-asr.js` 负责[千问实时 ASR 协议](https://platform.qianwenai.com/docs/api-reference/speech-recognition/qwen-audio-asr-streaming/websocket-api)。握手成功后发 `run-task`，等 `task-started` 再发 PCM，直至 `finish-task` 后收到 `task-finished` 才交给草稿。只回传安全错误，不向浏览器返回密钥或供应商原始报错。
+- `tests/cloud*.test.js` 使用内存凭据库和模拟 WebSocket，覆盖逐句预览纠正、音频有序性、短按、早停、超时边界、并发隔离、异常与取消。不使用用户凭据，也不验证真实服务端的额度、延迟和识别效果。
 
 ## 本地转写
 
